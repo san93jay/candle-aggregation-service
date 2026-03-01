@@ -1,0 +1,41 @@
+server:
+  port : 8081
+spring:
+  application:
+    name: candle-aggregation-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/multibankcandle
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: sanjayuma
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+    properties:
+      hibernate:
+          format_sql: true
+          dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  logging:
+     level:
+       com:
+        sanjay:
+         multibank: info,debug, trace
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+    health:
+      show-details: always
+
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+
